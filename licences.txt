@@ -1,0 +1,12 @@
+This site is built with:
+
+Next.js, React (MIT) - Vercel, Meta
+Motion (MIT) - motion.dev
+GSAP (GSAP Standard License) - gsap.com
+Lenis (MIT) - darkroom.engineering
+Rough Notation (MIT) - Preet Shihn
+Tailwind CSS (MIT) - Tailwind Labs
+Magic UI: Text Reveal, Highlighter (MIT) - magicui.design
+Motion Primitives: Tilt (MIT) - motion-primitives.com
+React Bits: Silk, Split Text, Scroll Velocity, Magnet (MIT + Commons Clause) - Copyright (c) 2026 David Haz, reactbits.dev
+Google Sans Flex (SIL Open Font License 1.1) - Google
