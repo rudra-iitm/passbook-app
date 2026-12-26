@@ -1,5 +1,5 @@
-:HL["/passbook-app/_next/static/chunks/409hxst_ij7rg.css","style"]
+:HL["/passbook-app/_next/static/chunks/3inv1-m8mt8_a.css","style"]
 :HL["/passbook-app/_next/static/media/253835bde135140d.p.1iv2gro5ondbt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"privacy","h":96,"c":"$Q2"}]]
-0:{"b":"twzbt9q5Sgk0LEg34ASDI","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"qKhfe43diPPYr2q6oSyBI","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
