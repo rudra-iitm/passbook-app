@@ -15,29 +15,30 @@ d:I[99491,["$2","$b"],"default"]
 6:X
 9:X
 9:C
-e:T3704,<p>For version 1.1 of the Android app. In force from 26 December 2026.</p>
+e:T3a14,<p>For version 1.2 of the Android app. In force from 26 December 2026.</p>
 <h2>The short version</h2>
 <p>Passbook builds your ledger on your phone. We, the developer, run no server and receive nothing from the app: no emails, transactions,
 balances, statements or documents. There is no Passbook account, no advertising and no analytics.</p>
-<p>Some things do leave your phone for others, above all Google. The largest one is your choice: if you save a Gemini key, your bank
-emails, your statements and your questions are sent to Google&#39;s Gemini service. The table below lists all of them.</p>
+<p>Some things do leave your phone for others, above all Google. The largest one is your choice: if you choose an AI, your bank
+emails, your statements and your questions are sent to its provider. The table below lists all of them.</p>
 <h2>What Passbook reads</h2>
 <ul>
 <li><strong>Gmail, read-only.</strong> After you connect a Google account, or more than one, Passbook searches it for emails from banks, card issuers,
 brokers and similar senders it knows. It looks back 120 days for alerts, 400 days for bank statements, 200 days for Groww&#39;s holdings
 statement and 100 days for the consolidated ones, or to the day you choose, at most two years. Holdings statements of the last 45 days are
 fetched whichever day you choose, and so are Groww&#39;s contract notes since the last holdings statement, which are read on your phone only
-and not by Gemini. It downloads those emails and their statement attachments to your phone. It cannot send, change or
+and not by an AI. It downloads those emails and their statement attachments to your phone. It cannot send, change or
 delete email. An email the search finds that is not from a sender Passbook knows is kept without its subject and text: only its time and
 its sender stay. So is one that fails Gmail&#39;s own check of its sender, or that cannot be read.</li>
 <li><strong>Google Drive, only its own files.</strong> The first sign-in asks for this together with Gmail, and you can leave it unticked. Passbook
-sees only the backups it made itself, and uses this only for them.</li>
+sees only the backups it made itself, and uses this only for them and to read the name on your Google account once, when you sign in,
+so that you need not type it. You can change that name in the app.</li>
 <li><strong>What you type in or attach.</strong> Your name, transactions, balances, bills, budgets, goals, notes, tags, passwords for statement PDFs
 and documents.</li>
 </ul>
 <p>Passbook does not read SMS, contacts, location or other apps.</p>
 <h2>Where it is kept</h2>
-<p>Everything is in the app&#39;s private storage on your phone, which Android keeps from other apps. Passwords for statements, your Gemini key and
+<p>Everything is in the app&#39;s private storage on your phone, which Android keeps from other apps. Passwords for statements, the key of your AI and
 your backup password are also encrypted with a key held in the Android Keystore. Android&#39;s own cloud backup is switched off for Passbook.
 Emails and statements stay on the phone until you delete all your data or uninstall the app. Passbook also keeps a short record there of
 what went wrong in the app. It can name a bank, but holds nothing of what an email or statement says, and it is never sent.</p>
@@ -58,27 +59,32 @@ app lock on, the widget and the notifications show no figures.</p>
 <td>When you connect Gmail, and on each sync: about every half hour, also in the background</td>
 </tr>
 <tr>
+<td>The key of your AI alone, to hear whether it is taken and which models it can use</td>
+<td>Its provider</td>
+<td>When you press Connect under a new key, and when you change the model</td>
+</tr>
+<tr>
 <td>Bank emails: when each came, the address it came from, and the first 1,400 characters of its subject and text, <strong>as they are</strong>. They hold your name where the bank greets you by it, amounts, shops, people you paid and the digits of the account the bank printed. Nothing goes of an email that is kept without its subject and text</td>
-<td>Google (Gemini API), with <strong>your own</strong> key</td>
-<td>Only while a Gemini key is saved. When you save a key or tap &quot;Read all emails again&quot;, all bank emails on the phone; after that the new ones on each sync, also in the background</td>
+<td>The AI you chose (see &quot;Your AI&quot;), with <strong>your own</strong> key or sign-in</td>
+<td>Only while an AI is chosen. When you choose one or tap &quot;Read all emails again&quot;, all bank emails on the phone; after that the new ones on each sync, also in the background</td>
 </tr>
 <tr>
 <td>The text of statements, and of provident fund passbooks that you add: every row, with dates, names and amounts, and what else is printed there about you, such as your name, address, email address, date of birth or employer. The numbers that Passbook recognises are first replaced: a PAN in capital letters, card and mobile numbers in their usual groups, nine digits or more in one run, twelve digits in groups of four with dashes between them, and six digits or more after a word such as &quot;Account&quot;, &quot;Customer ID&quot;, &quot;Aadhaar&quot;, &quot;Folio&quot; or &quot;Phone&quot;. An Aadhaar number printed with spaces and without that word is replaced in the statement of a bank account or card that prints amounts with paise, but not in a provident fund passbook or a list of holdings, where it cannot be told from figures side by side. A replacement keeps the last four digits; that of a PAN keeps none. A number printed in another way, a folio number of seven digits in a column of its own for example, goes as it is. Canara Bank&#39;s pass sheets are read on the phone if they have the layout Passbook knows</td>
-<td>Google (Gemini API), with your own key</td>
-<td>Only while a Gemini key is saved. When a statement is read</td>
+<td>The AI you chose, with your own key or sign-in</td>
+<td>Only while an AI is chosen. When a statement is read</td>
 </tr>
 <tr>
 <td>The code (ISIN) and printed name of a holding that AMFI&#39;s list does not name</td>
-<td>Google (Gemini API), with your own key</td>
-<td>Only while a Gemini key is saved</td>
+<td>The AI you chose, with your own key or sign-in</td>
+<td>Only while an AI is chosen</td>
 </tr>
 <tr>
 <td>What you ask in Ask Passbook, and the parts of your records that answer it (see below)</td>
-<td>Google (Gemini API), with your own key</td>
-<td>Only while a Gemini key is saved, and only when you ask</td>
+<td>The AI you chose, with your own key or sign-in</td>
+<td>Only while an AI is chosen, and only when you ask</td>
 </tr>
 <tr>
-<td>A backup file, locked with your backup password. It holds your emails, statements, documents, records and settings, but not your Gemini key and none of your passwords</td>
+<td>A backup file, locked with your backup password. It holds your emails, statements, documents, records and settings, but not the key of your AI and none of your passwords</td>
 <td>Your own Google Drive, in a folder named &quot;Passbook backups&quot; that you can see</td>
 <td>When you tap &quot;Back up to Google Drive now&quot;, and about once a day while &quot;Back up every day&quot; is on</td>
 </tr>
@@ -107,21 +113,24 @@ app lock on, the widget and the notifications show no figures.</p>
 <p>You can also hand something on yourself: share an answer or a tag&#39;s payments with an app you choose, save a spreadsheet or a backup
 where you choose, open a stored document in another app, or open an email in Gmail. A backup that you save as a file is locked only if
 you have set a backup password.</p>
-<h3>Gemini</h3>
+<h3>Your AI</h3>
+<p>You can choose OpenAI, Claude (Anthropic), Gemini (Google), Mistral, Groq, xAI or DeepSeek with a key of your own, OpenRouter by signing in
+or with a key, or a server of your own (such as Ollama or LM Studio). One is used at a time.</p>
 <ul>
-<li>Before a key is saved, Passbook asks whether to send your bank emails to Gemini. Without a yes the key is not saved and nothing goes.</li>
-<li>A saved key is the only switch. With a key, emails, statements and questions go to Gemini. Remove the key (Settings → Gemini) and
-nothing goes there any more. What was sent before stays with Google under its terms.</li>
-<li>Without a key, emails are read and questions answered on the phone, by fixed rules and, on phones that have it, by Gemini Nano. Of
+<li>Before an AI is connected, Passbook asks whether to send your bank emails to it, by name. Without a yes nothing is kept and nothing goes.</li>
+<li>The chosen AI is the only switch. With one, emails, statements and questions go to it and to no other. Remove it (Settings → AI) and
+nothing goes there any more. What was sent before stays with its provider under its terms.</li>
+<li>OpenRouter passes what is sent on to the company whose model answers. A server of your own gets it at the address you typed in.</li>
+<li>Without an AI, emails are read and questions answered on the phone, by fixed rules and, on phones that have it, by Gemini Nano. Of
 statements, only Canara Bank&#39;s pass sheets and Groww&#39;s contract notes are then read: no other bank&#39;s, no holdings statement and no
 provident fund passbook.</li>
-<li>With a free Gemini key, Google&#39;s terms allow it to use what is sent to improve its products, and people at Google may read it. With a key
-from a project with billing on, other terms apply, and Google may still keep what is sent for a time, for example to detect abuse. Every
-request asks Google not to log it. What holds for your key is in Google&#39;s <a href="https://ai.google.dev/gemini-api/terms">terms for the Gemini API</a>. Passbook says under the key field
-that Google may use what is sent with a free key.</li>
+<li>What a provider may do with what is sent is in its own terms, and can differ between free and paid use. With a free Gemini key, Google&#39;s
+terms allow it to use what is sent to improve its products, and people at Google may read it
+(<a href="https://ai.google.dev/gemini-api/terms">terms for the Gemini API</a>). Where Passbook knows that a provider may read or train on what is
+sent, it says so before you connect. A provider may also keep what is sent for a time, for example to detect abuse.</li>
 </ul>
-<h3>Ask Passbook with a key</h3>
-<p>With every question, Gemini is given a summary of your records, so that it understands questions such as &quot;how much did I send
+<h3>Ask Passbook with an AI</h3>
+<p>With every question, the AI you chose is given a summary of your records, so that it understands questions such as &quot;how much did I send
 Ravi&quot;: your first name, your accounts with their last four digits and balances, how many payments there are and from which day to which,
 which days your statements cover, your categories, tags, titles and routines, the payees you paid most in the last six months, names you
 said are one person, bills, holdings, net worth, and the totals of the last three months. Then it is given the results of the look-ups
@@ -129,7 +138,7 @@ it asks for: payments with payee (also as the bank wrote it), amount, date and t
 category, tags and title, and balances and holdings. The notes you write are not sent. Your last six questions of the same conversation go
 along, with their answers.</p>
 <p>Before this is sent, numbers of nine digits or more are cut to their last four, and keys, passwords and sign-in tokens are taken out. A PAN
-is not. The text of emails and statements is not part of it. If Gemini gives no answer and the phone cannot read the question either, the
+is not. The text of emails and statements is not part of it. If the AI gives no answer and the phone cannot read the question either, the
 question is sent again on its own, at most twice. Your own names for categories, tags, titles and routines are replaced in it; the rest,
 also a long number, goes as you typed it. If it follows on from an earlier question, the dates and limits of that one go along. The
 conversation is kept in memory only and is gone when the app closes.</p>
@@ -146,9 +155,9 @@ requirements:</p>
 <li>It is given to nobody except as listed above, to provide these same features.</li>
 <li>It is not used for advertising and is not sold.</li>
 <li>The developer has no access to it and cannot read it.</li>
-<li>One thing depends on you: if you save a free Gemini key, Google may use what is sent with it to improve its products, and people at
-Google may read it. Passbook says so and asks before it saves a key. With a key from a project with billing on, Google&#39;s terms do not
-allow that use. Without a key, nothing goes to Gemini.</li>
+<li>One thing depends on you: the AI you choose gets this data under its own terms. With a free Gemini key, for example, Google may use what is
+sent to improve its products, and people at Google may read it. Passbook says so and asks before it connects one. With a key from a project with billing on, Google&#39;s terms do not
+allow that use. Without an AI, nothing goes to any.</li>
 </ul>
 <h2>Deleting your data</h2>
 <ul>
@@ -179,7 +188,7 @@ bank details there.</p>
 <p>This policy is at <a href="https://rudra-iitm.github.io/passbook-app/privacy.html">rudra-iitm.github.io/passbook-app/privacy.html</a>.</p>
 a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","header",null,{"className":"absolute inset-x-0 top-0 z-40 flex items-center px-6 pt-5 md:px-12 md:pt-9","children":[["$","$Lc",null,{"href":"/","className":"flex min-h-11 items-center gap-2.5 text-lg font-semibold tracking-[-.01em]","children":[["$","svg",null,{"viewBox":"38 31 32 46","className":"h-6","aria-hidden":"true","children":["$","g",null,{"fill":"none","stroke":"currentColor","strokeWidth":"10.17","strokeLinecap":"round","children":[["$","path",null,{"opacity":".55","d":"M44.32 37.09H56.3a12.47 12.47 0 0 1 0 24.95H54.33"}],["$","path",null,{"d":"M44.32 37.09V70.91"}]]}]}],"Passbook"]}],["$","nav",null,{"className":"-mr-3 ml-auto flex items-center gap-1 text-[15px] font-medium","children":[["$","a",null,{"href":"/passbook-app/#gmail","className":"min-h-11 items-center rounded-full px-4 transition-colors hover:bg-[color-mix(in_srgb,currentColor_14%,transparent)] hidden sm:flex","children":"What it reads"}],["$","a",null,{"href":"/passbook-app/#install","className":"min-h-11 items-center rounded-full px-4 transition-colors hover:bg-[color-mix(in_srgb,currentColor_14%,transparent)] flex","children":"Install"}],["$","a",null,{"href":"/passbook-app/privacy.html","className":"min-h-11 items-center rounded-full px-4 transition-colors hover:bg-[color-mix(in_srgb,currentColor_14%,transparent)] hidden sm:flex","children":"Privacy"}],["$","$Ld",null,{}]]}]]}],["$","main",null,{"className":"mx-auto max-w-[760px] px-6 pb-16 pt-36 md:pt-48","children":[["$","h1",null,{"className":"title","children":"Passbook privacy policy"}],["$","article",null,{"className":"prose-doc mt-12","dangerouslySetInnerHTML":{"__html":"$e"}}]]}],"$Lf"],["$L10"],"$L11"]}],"p":"$@12","v":null,"s":"$6"}}]]
 7:[["children",{"s":"privacy","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/passbook-app/_next/static/chunks/3xssm57nw8gsf.css","precedence":"next"}],["$","script","script-0",{"src":"/passbook-app/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","className":"UioDgq_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}})()"}}]}],["$","body",null,{"className":"font-sans","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f8f5f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0d0a0b","media":"(prefers-color-scheme: dark)"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Passbook privacy policy"}],["$","meta","1",{"name":"description","content":"What Passbook reads, where it is kept and what leaves your phone."}],["$","meta","2",{"property":"og:title","content":"Passbook: every rupee, checked"}],["$","meta","3",{"property":"og:description","content":"Your bank emails and statements, turned into one ledger on your phone."}],["$","meta","4",{"property":"og:url","content":"https://rudra-iitm.github.io/passbook-app/"}],["$","meta","5",{"property":"og:image","content":"https://rudra-iitm.github.io/passbook-app/img/share.jpg"}],["$","meta","6",{"property":"og:image:width","content":"1200"}],["$","meta","7",{"property":"og:image:height","content":"630"}],["$","meta","8",{"property":"og:image:alt","content":"The Passbook app on a phone"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Passbook: every rupee, checked"}],["$","meta","12",{"name":"twitter:description","content":"Your bank emails and statements, turned into one ledger on your phone."}],["$","meta","13",{"name":"twitter:image","content":"https://rudra-iitm.github.io/passbook-app/img/share.jpg"}],["$","meta","14",{"name":"twitter:image:alt","content":"The Passbook app on a phone"}],["$","meta","15",{"name":"twitter:image:width","content":"1200"}],["$","meta","16",{"name":"twitter:image:height","content":"630"}],["$","link","17",{"rel":"icon","href":"/passbook-app/img/icon.svg"}],["$","$L18","18",{}]]}]}],null]}],null]}],"p":"$@19","v":null,"s":"$6"}},"u":"$@1a","b":"u6ZClpymwL-J6v3RAXv49"}
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/passbook-app/_next/static/chunks/3xssm57nw8gsf.css","precedence":"next"}],["$","script","script-0",{"src":"/passbook-app/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","className":"UioDgq_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}})()"}}]}],["$","body",null,{"className":"font-sans","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f8f5f0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0d0a0b","media":"(prefers-color-scheme: dark)"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Passbook privacy policy"}],["$","meta","1",{"name":"description","content":"What Passbook reads, where it is kept and what leaves your phone."}],["$","meta","2",{"property":"og:title","content":"Passbook: every rupee, checked"}],["$","meta","3",{"property":"og:description","content":"Your bank emails and statements, turned into one ledger on your phone."}],["$","meta","4",{"property":"og:url","content":"https://rudra-iitm.github.io/passbook-app/"}],["$","meta","5",{"property":"og:image","content":"https://rudra-iitm.github.io/passbook-app/img/share.jpg"}],["$","meta","6",{"property":"og:image:width","content":"1200"}],["$","meta","7",{"property":"og:image:height","content":"630"}],["$","meta","8",{"property":"og:image:alt","content":"The Passbook app on a phone"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Passbook: every rupee, checked"}],["$","meta","12",{"name":"twitter:description","content":"Your bank emails and statements, turned into one ledger on your phone."}],["$","meta","13",{"name":"twitter:image","content":"https://rudra-iitm.github.io/passbook-app/img/share.jpg"}],["$","meta","14",{"name":"twitter:image:alt","content":"The Passbook app on a phone"}],["$","meta","15",{"name":"twitter:image:width","content":"1200"}],["$","meta","16",{"name":"twitter:image:height","content":"630"}],["$","link","17",{"rel":"icon","href":"/passbook-app/img/icon.svg"}],["$","$L18","18",{}]]}]}],null]}],null]}],"p":"$@19","v":null,"s":"$6"}},"u":"$@1a","b":"pYdjBQpOpi5-GlULB2qr6"}
 1b:I[97367,["$2"],"OutletBoundary"]
 f:["$","footer",null,{"className":"wrap pb-16 pt-14 text-[15px] leading-relaxed text-soft","children":["$","div",null,{"className":"flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:gap-16","children":[["$","p",null,{"className":"max-w-[34rem]","children":"All pictures show sample data. Company names and logos belong to their owners; none of them has anything to do with Passbook."}],["$","div",null,{"className":"flex flex-wrap gap-x-8","children":[["$","a",null,{"href":"/passbook-app/privacy.html","className":"flex min-h-11 items-center hover:text-text md:min-h-0","children":"Privacy policy"}],["$","a",null,{"href":"https://github.com/rudra-iitm/passbook-app/issues","className":"flex min-h-11 items-center hover:text-text md:min-h-0","children":"Help"}],["$","a",null,{"href":"/passbook-app/licences.txt","className":"flex min-h-11 items-center hover:text-text md:min-h-0","children":"Licences"}]]}]]}]}]
 10:["$","script","script-0",{"src":"/passbook-app/_next/static/chunks/0fk43v5g1vaft.js","async":true}]

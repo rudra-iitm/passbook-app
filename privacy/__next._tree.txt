@@ -2,4 +2,4 @@
 :HL["/passbook-app/_next/static/media/253835bde135140d.p.1iv2gro5ondbt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"privacy","h":96,"c":"$Q2"}]]
-0:{"b":"u6ZClpymwL-J6v3RAXv49","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"pYdjBQpOpi5-GlULB2qr6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
